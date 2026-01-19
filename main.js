@@ -3,7 +3,7 @@
 const inputbox = document.querySelector("#input");
 const outputbox = document.querySelector("#output");
 
-inputbox.onchange = () => {
+const encode = () => {
   const text = inputbox.value;
   const bytes = new TextEncoder().encode(text);
   let encoded = "😭";
@@ -22,7 +22,7 @@ inputbox.onchange = () => {
 const toDecode = document.querySelector("#to-decode");
 const decoded = document.querySelector("#decoded");
 
-toDecode.onchange = () => {
+const decode = () => {
   const encoded = toDecode.value;
   let decodedBytes = [];
 
@@ -39,4 +39,13 @@ toDecode.onchange = () => {
   decoded.value = new TextDecoder().decode(new Uint8Array(decodedBytes));
 }
 
-// Use <img src="data:image/png;base64, to load b64 encoded images
+const animate = () => {
+  encode();
+  decode();
+
+  requestAnimationFrame(animate);
+};
+
+animate();
+
+// TODO: Use <img src="data:image/png;base64, to load b64 encoded images

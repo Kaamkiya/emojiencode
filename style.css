@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Outfit;
+  src: url(outfit.woff2) format(woff2);
+}
+
+html, body {
+  font-family: Outfit;
+}
+
+textarea {
+  font-family: Outfit;
+}
