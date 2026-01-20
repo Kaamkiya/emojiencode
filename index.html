@@ -15,8 +15,18 @@
     <hr />
 
     <h3>Decode</h3>
+
+    <fieldset>
+      <input name="datatype" type="radio" id="decode-assuming-text" checked />
+      <label for="decode-assuming-text">Data is text</label>
+      <br />
+      <input name="datatype" type="radio" id="decode-assuming-image" />
+      <label for="decode-assuming-image">Data is an image</label>
+    </fieldset>
+
     <textarea id="to-decode" placeholder="emoji with encoded data..."></textarea>
     <textarea id="decoded" placeholder="decoded data will appear here..." readonly></textarea>
+    <img id="decoded-image" />
 
     <script src="./main.js"></script>
   </body>

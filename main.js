@@ -1,4 +1,5 @@
 // Based on https://paulbutler.org/2025/smuggling-arbitrary-data-through-an-emoji/
+const shouldDecodeAsImage = () => document.querySelector("#decode-assuming-image").checked;
 
 const inputbox = document.querySelector("#input");
 const outputbox = document.querySelector("#output");
@@ -37,6 +38,11 @@ const decode = () => {
   }
 
   decoded.value = new TextDecoder().decode(new Uint8Array(decodedBytes));
+
+  if (shouldDecodeAsImage()) {
+    const img = document.querySelector("#decoded-image");
+    img.src = "data:image/png;base64," + decoded.value;
+  }
 }
 
 const animate = () => {
