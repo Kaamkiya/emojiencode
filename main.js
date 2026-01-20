@@ -6,7 +6,7 @@ const outputbox = document.querySelector("#output");
 const encode = () => {
   const text = inputbox.value;
   const bytes = new TextEncoder().encode(text);
-  let encoded = "😭";
+  let encoded = "🥔";
 
   for (const byte of bytes) {
     if (byte < 16) {
